@@ -7,6 +7,17 @@
 ![alt text](image-2.png)
 拥有春夏秋冬四个季节以及亮暗主体的主页像素首屏，点击太阳/月亮切换季节，默认跟随系统时间。
 
+##工具页  
+![alt text](image-3.png)  
+  
+##项目存档页
+![alt text](image-4.png)
+
+##文章页  
+![alt text](image-5.png)
+  
+##随时写一篇博客并公开  
+![alt text](image-6.png)  
 
 ## 本地运行
 
