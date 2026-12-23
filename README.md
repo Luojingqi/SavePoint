@@ -1,10 +1,12 @@
-<p align="center"><img src="public/site-icon.png" width="96" alt="SavePoint 存档水晶"></p>
-
 # SavePoint
 
 一个可以自己布置的像素风个人网站。在这里写下冒险日志、展示作品，也可以把常用的小工具放进背包。
 
-![月光下的存档点](public/images/about.webp)
+![alt text](image.png)
+![alt text](image-1.png)  
+![alt text](image-2.png)
+拥有春夏秋冬四个季节以及亮暗主体的主页像素首屏，点击太阳/月亮切换季节，默认跟随系统时间。
+
 
 ## 本地运行
 
@@ -15,7 +17,7 @@ npm ci
 npm run dev
 ```
 
-打开 http://localhost:3000 。首页、文章合集、项目和工具均有示例。联系表单通过本机邮件客户端发送邮件。
+打开 http://localhost:3000 。首页、文章合集、项目和工具均有示例。
 
 ## 换成自己的内容
 
