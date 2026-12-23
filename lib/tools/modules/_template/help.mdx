@@ -1,0 +1,16 @@
+import Image from "next/image"
+import exampleImage from "./example.webp"
+import { ContentMarker } from "@/components/content-marker"
+
+<ContentMarker title="使用说明" />
+
+## 外部 MDX 使用说明
+
+本文件会通过 `content.tsx` 中的 import 引用，可以使用 Markdown、JSX、React 组件以及同级相对资源。
+
+- 标题和段落
+- 图片与链接
+- 表格和任务列表
+- 引用与代码块
+
+<Image src={exampleImage} alt="准确描述图片内容" />

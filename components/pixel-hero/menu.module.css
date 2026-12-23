@@ -1,0 +1,77 @@
+.orb {
+  position: absolute;
+  pointer-events: auto;
+  touch-action: manipulation;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  --glass: rgb(22 58 67 / .82);
+  --ink: #fff9e7;
+  --active: #ffda8d;
+  --edge: #fff4cc;
+}
+
+:global(.dark) .orb {
+  --glass: rgb(66 104 132 / .7);
+  --ink: #ecfbff;
+  --active: #ace5fb;
+  --edge: #cbf3ff;
+}
+
+.orb:focus-visible {
+  outline: 2px solid var(--edge);
+  outline-offset: 1px;
+}
+
+.orb[inert] { pointer-events: none; }
+
+.orb > span {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  background: linear-gradient(150deg,#ffffff24,transparent 62%),var(--glass);
+  box-shadow: inset 0 1px 1px #ffffff59,0 2px 6px #07192529;
+  backdrop-filter: blur(5px);
+  transition: transform 210ms cubic-bezier(.2,1.65,.38,1), color 180ms, background-color 180ms, box-shadow 180ms;
+}
+
+.orb[aria-pressed=true] > span {
+  background-color: var(--active);
+  color: #123745;
+}
+
+.orb:is(:hover,:focus-visible) > span {
+  transform: scale(1.12);
+  box-shadow: inset 0 0 0 1.25px var(--edge),0 3px 8px #07192538;
+}
+
+.orb:active > span {
+  transform: scale(.87);
+  transition-duration: 75ms;
+}
+
+.orb svg { width: 21px; height: 21px; overflow: visible; }
+.orb svg {
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .orb:is(:hover,:focus-visible) svg { animation: rock 1.6s ease-in-out infinite; }
+}
+@keyframes rock { 50% { transform: rotate(-12deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .orb > span { transition: none; }
+  .orb:is(:hover,:focus-visible,:active) > span { transform: none; }
+}

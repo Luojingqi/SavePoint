@@ -1,0 +1,12 @@
+
+
+把坐标复制一份，角色移动时就不会改写存档。
+
+```typescript name="TypeScript" {2} showLineNumbers
+const player = { x: 4, y: 8 };
+const save = { ...player };
+player.x += 1;
+console.log(save.x); // 4
+```
+
+如果背包也是一个对象，浅拷贝仍会共享它。可以把背包单独保存。

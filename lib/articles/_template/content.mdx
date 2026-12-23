@@ -1,0 +1,49 @@
+import exampleImage from "./example.webp";
+import { ContentImage } from "@/components/content-image";
+import { ContentMarker } from "@/components/content-marker";
+import { ContentTab, ContentTabs } from "@/components/content-tabs";
+
+复制整个 `_template` 目录，按照 `YYYY-MM-DD-同日序号-文章标题` 重命名。
+
+<ContentMarker title="正文说明" />
+
+## 二级标题
+
+正文直接使用 MDX，可以自由组合[站内链接](/articles)、[外部链接](https://example.com)和 React 组件。
+
+<ContentMarker title="图片示例" />
+
+### 相对图片
+
+图片与 `content.mdx` 放在同一目录，然后静态导入：
+
+使用 `width` 单独设置图片在非手机正文中的占比；点击图片可全屏预览：
+
+<ContentImage src={exampleImage} alt="准确描述图片内容" width="70%" />
+
+### 组件嵌套
+
+可以在 MDX 顶部导入项目组件、交互组件或更复杂的布局，再像普通 JSX 标签一样使用。需要浏览器状态时，应将交互逻辑放在带有 `"use client"` 的子组件中。
+
+### 视频
+
+正文视频统一使用 `ContentVideo`。本地视频可以与正文放在同一目录并静态导入，Bilibili 视频填写 BV 号或完整视频链接：
+
+```mdx name="MDX"
+import demoVideo from "./demo.mp4";
+import { ContentVideo } from "@/components/content-video";
+
+<ContentVideo src={demoVideo} title="文章视频演示" />
+<ContentVideo provider="bilibili" src="BVxxxxxxxxxx" title="Bilibili 视频" />
+```
+
+### 选项卡内容
+
+<ContentTabs defaultValue="summary" ariaLabel="文章内容示例">
+  <ContentTab value="summary" label="摘要">
+    <p>在这里放置文章的摘要内容。</p>
+  </ContentTab>
+  <ContentTab value="details" label="详细说明">
+    <p>在这里放置需要通过选项卡切换显示的详细内容。</p>
+  </ContentTab>
+</ContentTabs>

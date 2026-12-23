@@ -1,0 +1,577 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Fusion Pixel';
+  font-style: normal;
+  font-weight: 400;
+  src: url('/fonts/fusion-pixel/fusion-pixel-12px-proportional-zh_hans.woff2') format('woff2');
+  font-display: swap;
+}
+
+:root {
+  --pixel-size: 32px;
+  /* 首页停止滚动后，等待多久开始自动吸附；单位：毫秒。 */
+  --home-scroll-snap-delay: 145;
+  /* 首页自动吸附到目标位置所需的动画时间；单位：毫秒。 */
+  --home-scroll-snap-duration: 550;
+  /* 向下滚动时，距离下一个目标顶部进入此范围后触发吸附；单位：像素。 */
+  --home-scroll-snap-down-detection-range: 300;
+  /* 向上滚动时，距离上一个目标顶部进入此范围后触发吸附；单位：像素。 */
+  --home-scroll-snap-up-detection-range: 300;
+  
+  --background: 192 24% 96%;
+  --foreground: 201 31% 19%;
+  --card: 165 25% 99%;
+  --card-foreground: var(--foreground);
+  --popover: 0 0% 100%;
+  --popover-foreground: var(--foreground);
+  --primary: 165 51% 28%;
+  --primary-foreground: 160 33% 98%;
+  --secondary: 162 32% 90%;
+  --secondary-foreground: 167 47% 23%;
+  --muted: 190 20% 91%;
+  --muted-foreground: 199 18% 37%;
+  --accent: 194 54% 33%;
+  --accent-foreground: 190 35% 98%;
+  --gold: 36 72% 34%;
+  --destructive: 0 74% 46%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 185 17% 79%;
+  --input: 188 16% 74%;
+  --ring: var(--primary);
+  --pixel-outline: 189 29% 28%;
+  --shadow-color: 199 28% 35%;
+  --shadow-glow-color: 172 23% 45%;
+  --shadow-highlight-color: 169 38% 44%;
+  --shadow-normal-opacity: 0.15;
+  --shadow-hover-opacity: 0.22;
+  --button-shadow-normal: 3px 3px 0 hsl(var(--shadow-color) / var(--shadow-normal-opacity));
+  --button-shadow-hover: 2px 2px 0 hsl(var(--shadow-color) / var(--shadow-hover-opacity));
+  --card-shadow-normal: 5px 5px 0 hsl(var(--shadow-color) / var(--shadow-normal-opacity));
+  --card-shadow-hover: 3px 3px 0 hsl(var(--shadow-color) / var(--shadow-hover-opacity));
+  --input-shadow-normal: inset 2px 2px 0 hsl(var(--shadow-color) / 0.14);
+  --input-shadow-focus: inset 2px 2px 0 hsl(var(--shadow-color) / 0.08);
+  --radius: 0;
+}
+
+.dark {
+  --background: 207 38% 10%;
+  --foreground: 192 24% 91%;
+  --card: 202 32% 15%;
+  --popover: 202 31% 17%;
+  --primary: 159 40% 69%;
+  --primary-foreground: 185 44% 11%;
+  --secondary: 174 29% 19%;
+  --secondary-foreground: 160 40% 81%;
+  --muted: 201 26% 19%;
+  --muted-foreground: 194 18% 71%;
+  --accent: 190 46% 66%;
+  --accent-foreground: 201 45% 11%;
+  --gold: 37 65% 72%;
+  --destructive: 2 72% 58%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 195 21% 29%;
+  --input: 197 24% 32%;
+  --pixel-outline: 178 22% 42%;
+  --shadow-color: 207 49% 4%;
+  --shadow-normal-opacity: 0.38;
+  --shadow-hover-opacity: 0.5;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-pixel;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    overflow-x: hidden;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  ::selection {
+    color: hsl(var(--primary-foreground));
+    background: hsl(var(--primary));
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    letter-spacing: 0.05em;
+    line-height: 1.6;
+  }
+
+  p, span, a, button, input, textarea {
+    font-size: 1.125rem;
+    letter-spacing: 0.05em;
+    line-height: 1.6;
+  }
+}
+
+@layer components {
+  .pixel-button {
+    /* 清晰的界面字体更利于 OCR 与鼠标取词软件识别。 */
+    font-family: Arial, sans-serif;
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    border: 2px solid hsl(var(--pixel-outline));
+    box-shadow: var(--button-shadow-normal);
+    transition: box-shadow 140ms ease, border-color 140ms ease, filter 140ms ease;
+    position: relative;
+    white-space: nowrap;
+  }
+
+  .pixel-button::after {
+    content: "";
+    position: absolute;
+    inset: 2px 2px auto 2px;
+    height: 1px;
+    background: hsl(0 0% 100% / 0.2);
+    pointer-events: none;
+  }
+
+  .pixel-button:hover {
+    border-color: hsl(var(--accent));
+    box-shadow: var(--button-shadow-hover);
+    filter: saturate(1.06) brightness(1.04);
+  }
+
+  .pixel-button:active {
+    box-shadow: none;
+  }
+
+  .pixel-card {
+    @apply bg-card/90 text-card-foreground border-2 border-border;
+    box-shadow: var(--card-shadow-normal);
+    image-rendering: pixelated;
+    position: relative;
+    backdrop-filter: blur(12px);
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+  }
+
+  .article-collection-spread {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-top: 2px solid hsl(var(--primary) / 0.46);
+    border-bottom: 1px solid hsl(var(--border));
+    background-color: hsl(var(--card) / 0.78);
+    background-image:
+      linear-gradient(125deg, hsl(var(--primary) / 0.075), transparent 38%),
+      linear-gradient(315deg, hsl(var(--accent) / 0.035), transparent 48%);
+    box-shadow: 0 16px 34px hsl(var(--shadow-color) / 0.12);
+    backdrop-filter: blur(12px);
+  }
+
+  .dark .pixel-card {
+    background-image:
+      linear-gradient(145deg, hsl(var(--primary) / 0.07), transparent 38%),
+      linear-gradient(315deg, hsl(var(--accent) / 0.035), transparent 42%);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .pixel-card:hover {
+      border-color: hsl(var(--accent) / 0.72);
+      box-shadow: var(--card-shadow-hover);
+    }
+  }
+
+  .content-video {
+    @apply my-8 overflow-hidden;
+    image-rendering: auto;
+  }
+
+  .content-video-header {
+    @apply flex items-center gap-3 border-b-2 border-border bg-muted/90 px-3 py-2;
+    min-height: 2.75rem;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .content-video-title {
+    @apply min-w-0 flex-1 truncate text-sm font-bold tracking-[0.04em] text-foreground;
+  }
+
+  .content-video-provider {
+    @apply shrink-0 border border-accent/50 bg-background/75 px-2 py-0.5 font-mono text-[0.65rem] font-bold tracking-[0.12em] text-muted-foreground;
+  }
+
+  .content-video-viewport {
+    @apply relative w-full overflow-hidden bg-black;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .content-video-media {
+    @apply block h-full w-full border-0 bg-black;
+    image-rendering: auto;
+  }
+
+  .content-video-caption {
+    @apply border-t-2 border-border bg-card/95 px-4 py-3 text-sm leading-6 text-muted-foreground;
+  }
+
+  .content-video-caption > :first-child {
+    @apply mt-0;
+  }
+
+  .content-video-caption > :last-child {
+    @apply mb-0;
+  }
+
+  .pixel-input {
+    @apply w-full px-4 py-3 border-2 border-border bg-card/80 text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-accent focus:ring-4 focus:ring-accent/10 text-lg;
+    box-shadow: var(--input-shadow-normal);
+    transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+  }
+
+  .pixel-input:focus {
+    box-shadow: var(--input-shadow-focus);
+  }
+
+  .pixel-grid {
+    background-size: var(--pixel-size) var(--pixel-size);
+    background-image: 
+      linear-gradient(to right, hsl(var(--primary) / 0.032) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--primary) / 0.032) 1px, transparent 1px);
+  }
+
+  .content-page-grid {
+    margin-top: -6rem;
+    min-height: calc(100vh + 6rem);
+    padding-top: 6rem;
+  }
+
+}
+
+.pixel-button.bg-primary:hover {
+  background: hsl(var(--primary));
+  border-color: hsl(var(--accent));
+}
+
+.pixel-button.nav-button-current {
+  border-color: hsl(var(--gold));
+  box-shadow: var(--button-shadow-normal), inset 0 -3px hsl(var(--gold));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .custom-cursor-active,
+  .custom-cursor-active * {
+    cursor: none !important;
+  }
+}
+
+/* 仅对已迁移到全局输入模态状态机的复合控件关闭指针焦点轮廓。 */
+html[data-interaction-modality="pointer"] .modality-focus-target:focus {
+  outline: none;
+}
+
+/* Pixel Scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+  border-left: 1px solid hsl(var(--border));
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(hsl(var(--primary)), hsl(var(--accent)));
+  border: 2px solid hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.8);
+}
+
+.markdown-content {
+  @apply max-w-none text-lg leading-8 text-foreground;
+}
+
+.markdown-content > :first-child {
+  @apply mt-0;
+}
+
+.markdown-content > :last-child {
+  @apply mb-0;
+}
+
+.markdown-content p,
+.markdown-content ul,
+.markdown-content ol,
+.markdown-content blockquote,
+.markdown-content pre,
+.markdown-content .markdown-table-wrapper,
+.markdown-content img,
+.markdown-content hr {
+  @apply mb-6;
+}
+
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3,
+.markdown-content h4,
+.markdown-content h5,
+.markdown-content h6 {
+  @apply mb-4 mt-10 scroll-mt-28 font-bold leading-tight;
+}
+
+.markdown-content h1 {
+  @apply text-3xl;
+}
+
+.markdown-content h2 {
+  @apply border-b border-border pb-3 text-2xl;
+}
+
+.markdown-content h3 {
+  @apply text-xl;
+}
+
+.markdown-content h4,
+.markdown-content h5,
+.markdown-content h6 {
+  @apply text-lg;
+}
+
+.markdown-content a {
+  @apply break-words text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:text-primary/80;
+}
+
+.markdown-external-link-icon {
+  @apply ml-1 inline-block h-4 w-4 align-text-bottom;
+}
+
+.markdown-content ul,
+.markdown-content ol {
+  @apply space-y-2 pl-7;
+}
+
+.markdown-content ul {
+  @apply list-disc;
+}
+
+.markdown-content ol {
+  @apply list-decimal;
+}
+
+.markdown-content ul.contains-task-list {
+  @apply list-none pl-1;
+}
+
+.markdown-content input[type="checkbox"] {
+  @apply mr-2 accent-primary;
+}
+
+.markdown-content blockquote {
+  @apply border-l-4 border-primary bg-primary/10 px-5 py-4 text-muted-foreground;
+}
+
+.markdown-content blockquote > :first-child {
+  @apply mt-0;
+}
+
+.markdown-content blockquote > :last-child {
+  @apply mb-0;
+}
+
+.markdown-content code {
+  @apply break-words bg-muted px-1.5 py-0.5 font-mono;
+  font-size: 0.9em;
+}
+
+.markdown-content pre {
+  @apply overflow-x-auto border border-border bg-muted p-4 text-sm leading-6;
+}
+
+.markdown-content pre code {
+  @apply break-normal bg-transparent p-0;
+}
+
+.markdown-content [data-rehype-pretty-code-figure] {
+  @apply my-6;
+}
+
+.markdown-content [data-rehype-pretty-code-figure] .code-block {
+  @apply my-0;
+}
+
+.markdown-content .code-block code[data-theme] {
+  display: grid;
+  min-width: 100%;
+  padding-block: 1rem;
+  background: transparent;
+}
+
+.markdown-content .code-block code,
+.markdown-content .code-block code span {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: normal;
+}
+
+.markdown-content .code-block code[data-theme*=" "],
+.markdown-content .code-block code[data-theme*=" "] span {
+  color: var(--shiki-light);
+  background-color: var(--shiki-light-bg);
+}
+
+.dark .markdown-content .code-block code[data-theme*=" "],
+.dark .markdown-content .code-block code[data-theme*=" "] span {
+  color: var(--shiki-dark);
+  background-color: var(--shiki-dark-bg);
+}
+
+.markdown-content .code-block [data-line] {
+  display: inline-block;
+  width: 100%;
+  min-width: max-content;
+  padding-inline: 1rem;
+}
+
+.markdown-content .code-block [data-highlighted-line] {
+  background: hsl(var(--primary) / 0.14);
+  box-shadow: inset 2px 0 0 hsl(var(--accent));
+}
+
+.markdown-content .code-block [data-highlighted-chars] {
+  border-bottom: 1px solid hsl(var(--accent));
+  background: hsl(var(--accent) / 0.18);
+  box-shadow: 0 0 8px hsl(var(--shadow-highlight-color) / 0.14);
+}
+
+.markdown-content .code-block code[data-line-numbers] {
+  counter-reset: code-line;
+}
+
+.markdown-content .code-block code[data-line-numbers] > [data-line]::before {
+  display: inline-block;
+  width: 2.5rem;
+  margin-right: 1rem;
+  color: hsl(var(--muted-foreground) / 0.65);
+  text-align: right;
+  content: counter(code-line);
+  counter-increment: code-line;
+  user-select: none;
+}
+
+.markdown-content .code-block-viewport {
+  scrollbar-gutter: stable;
+}
+
+.markdown-content img {
+  @apply h-auto max-w-full border-2 border-accent/60 bg-muted shadow-lg;
+}
+
+.markdown-content .markdown-table-wrapper {
+  @apply overflow-x-auto;
+}
+
+.markdown-content table {
+  @apply w-full border-collapse text-left text-base;
+  min-width: 36rem;
+}
+
+.markdown-content th,
+.markdown-content td {
+  @apply border border-border px-4 py-3;
+}
+
+.markdown-content th {
+  @apply bg-muted font-bold;
+}
+
+.markdown-content tr:nth-child(even) {
+  @apply bg-muted/40;
+}
+
+.markdown-content hr {
+  @apply mt-10 border-border;
+}
+
+/* Card Entry CSS Animation */
+@keyframes pixelCardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pixel-card-animate {
+  opacity: 0;
+  animation: pixelCardFadeIn 0.3s steps(8) forwards;
+}
+
+@keyframes pixelLoadingSweep {
+  0% {
+    background-position: 180% 0;
+  }
+  100% {
+    background-position: -180% 0;
+  }
+}
+
+.pixel-loading-block,
+.progressive-image-placeholder {
+  background-image: linear-gradient(
+    110deg,
+    hsl(var(--muted)) 8%,
+    hsl(var(--primary) / 0.13) 18%,
+    hsl(var(--muted)) 33%
+  );
+  background-size: 220% 100%;
+  animation: pixelLoadingSweep 1.4s linear infinite;
+}
+
+.progressive-image {
+  opacity: 0;
+  transition: opacity 450ms ease, transform 500ms ease;
+}
+
+.progressive-image-loaded {
+  opacity: 1;
+}
+
+.progressive-image-placeholder {
+  opacity: 1;
+  transition: opacity 300ms ease;
+}
+
+.progressive-image-placeholder-hidden {
+  opacity: 0;
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-loading-block,
+  .progressive-image-placeholder {
+    animation: none;
+  }
+
+  .progressive-image,
+  .progressive-image-placeholder {
+    transition: none;
+  }
+}
+
+.card-description-fade {
+  display: block;
+  overflow: hidden;
+  -webkit-line-clamp: unset;
+  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+}
+
+@media (max-width: 767px) {
+  .card-description-fade {
+    height: 4.5rem;
+  }
+}
+

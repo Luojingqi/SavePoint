@@ -1,0 +1,44 @@
+import Image from "next/image";
+import exampleImage from "./example.webp";
+import { ContentMarker } from "@/components/content-marker";
+import { ContentTab, ContentTabs } from "@/components/content-tabs";
+
+复制整个 `_template` 目录，按照 `数字索引-项目名称` 重命名。项目按照目录编号升序排列。
+
+<ContentMarker title="项目背景" />
+
+## 项目背景
+
+正文直接使用 MDX，可以自由插入[站内链接](/projects)、[项目文档](https://example.com/docs)、相对图片和 React 组件。
+
+<ContentMarker title="功能展示" />
+
+## 功能展示
+
+<Image src={exampleImage} alt="项目功能截图的准确说明" />
+
+正文视频统一使用 `ContentVideo`。本地视频可以与正文放在同一目录并静态导入，Bilibili 视频填写 BV 号或完整视频链接：
+
+```mdx name="MDX"
+import demoVideo from "./demo.mp4";
+import { ContentVideo } from "@/components/content-video";
+
+<ContentVideo src={demoVideo} title="项目功能演示" />
+<ContentVideo provider="bilibili" src="BVxxxxxxxxxx" title="Bilibili 视频" />
+```
+
+## 技术实现
+
+- 说明主要技术选择
+- 记录重要取舍和结果
+
+## 选项卡内容
+
+<ContentTabs defaultValue="features" ariaLabel="项目内容示例">
+  <ContentTab value="features" label="主要功能">
+    <p>在这里介绍项目的主要功能。</p>
+  </ContentTab>
+  <ContentTab value="implementation" label="技术实现">
+    <p>在这里介绍实现方式、技术选型与重要取舍。</p>
+  </ContentTab>
+</ContentTabs>
