@@ -7,16 +7,16 @@
 ![alt text](image-2.png)
 拥有春夏秋冬四个季节以及亮暗主体的主页像素首屏，点击太阳/月亮切换季节，默认跟随系统时间。
 
-##工具页  
+## 工具页  
 ![alt text](image-3.png)  
   
-##项目存档页
+## 项目存档页
 ![alt text](image-4.png)
 
-##文章页  
+## 文章页  
 ![alt text](image-5.png)
   
-##随时写一篇博客并公开  
+## 随时写一篇博客并公开  
 ![alt text](image-6.png)  
 
 ## 本地运行
@@ -32,9 +32,9 @@ npm run dev
 
 ## 换成自己的内容
 
-1. 修改 `lib/site-config.ts` 中的站名、作者、简介、域名、邮箱和 GitHub 地址。示例邮箱不接收邮件。
-2. 替换 `public/site-icon.png` 和 `public/images/about.webp`。能力地图位于 `components/about-section.tsx`。
-3. 从下表对应目录复制 `_template`，填写 `manifest.ts`，把需要展示的内容设为 `ContentStatus.Enabled`。
+1. 修改 `lib/site-config.ts` 中的站名、作者、简介、域名、邮箱和 GitHub 地址。
+2. 替换 `public/site-icon.png` 和 `public/images/about.webp`。图标引用位于 `components/about-section.tsx`。
+3. 新增文章等：从下表对应目录复制示例 `_template`，按照如下规则重命名文件夹，填写内部 `manifest.ts`文件，把需要展示的内容设为 `ContentStatus.Enabled`。
 
 | 内容 | 目录 | 新目录示例 |
 | --- | --- | --- |
